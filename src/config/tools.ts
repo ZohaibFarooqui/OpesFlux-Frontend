@@ -152,18 +152,28 @@ export const TOOLS: Tool[] = [
     name: "Reorder point calculator",
     summary: "Work out the stock level at which to reorder, including a safety stock buffer.",
     seo: {
-      title: "Reorder Point and Safety Stock Calculator",
+      title: "Reorder Point Calculator: Formula and Safety Stock",
       description:
-        "Free reorder point calculator. Enter daily sales and supplier lead time to see when to reorder and how much safety stock to hold. No sign-up needed.",
+        "Free reorder point calculator with the formula explained. Enter daily sales and lead time to see when to reorder and how much safety stock to hold.",
     },
     h1: "Reorder point and safety stock calculator",
-    intro: "Find the stock level that should trigger your next order, so a line doesn't run out before the delivery arrives.",
+    intro:
+      "Find the stock level that should trigger your next order, so a line doesn't run out before the delivery arrives. Quick answer: reorder point = average daily sales × lead time in days + safety stock.",
     sections: [
       {
-        heading: "How the reorder point works",
+        heading: "The reorder point formula",
         body: [
           "The reorder point is the stock you will sell while waiting for a delivery, plus a buffer for when things go wrong.",
           "Reorder point = (average daily sales × average lead time) + safety stock.",
+        ],
+      },
+      {
+        heading: "How to calculate a reorder point, step by step",
+        body: [
+          "1. Work out average daily sales for the item: units sold over the last few weeks, divided by the number of trading days.",
+          "2. Find the supplier's lead time: the days from placing an order to having the goods ready to sell. Note the average and the longest.",
+          "3. Multiply average daily sales by the average lead time. That is the stock you expect to sell while you wait.",
+          "4. Add safety stock to cover busy days and late deliveries. The total is your reorder point: when stock falls to that level, place the order.",
         ],
       },
       {
@@ -180,11 +190,26 @@ export const TOOLS: Tool[] = [
           "Safety stock is 120 − 50 = 70 units, and the reorder point is 120 units.",
         ],
       },
+      {
+        heading: "Reorder point vs reorder quantity",
+        body: [
+          "The reorder point tells you when to order. The reorder quantity tells you how much. A simple way to set the quantity is to cover sales until the next order: average daily sales × the days between your orders.",
+          "A classic formula is the economic order quantity (EOQ): the square root of (2 × annual demand × cost of placing one order ÷ yearly cost of holding one unit). At 3,650 units a year, £20 per order and £2 a year to hold each unit, that is √73,000, about 270 units per order.",
+        ],
+      },
     ],
     faqs: [
       {
         q: "What is a reorder point?",
         a: "It is the stock level at which you should place a new order, so the delivery arrives before you run out.",
+      },
+      {
+        q: "What is the reorder point formula?",
+        a: "Reorder point = average daily sales × average lead time in days + safety stock. At 10 units a day, a 5-day lead time and 70 units of safety stock, it is 120 units.",
+      },
+      {
+        q: "What is the difference between reorder point and safety stock?",
+        a: "Safety stock is the buffer you hold for busy days and late deliveries. The reorder point includes it: it is the expected sales during the lead time plus that buffer.",
       },
       {
         q: "How do I find my lead time?",
@@ -196,7 +221,7 @@ export const TOOLS: Tool[] = [
       },
     ],
     opesflux: "OpesFlux tracks stock per location and sends low-stock alerts, so you can see which lines need reordering.",
-    updated: "2026-11-08",
+    updated: "2026-12-02",
   },
   {
     slug: "invoice-generator",
