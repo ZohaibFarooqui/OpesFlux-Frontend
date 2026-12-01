@@ -170,11 +170,11 @@ export const COMPARISONS: Comparison[] = [
     seo: {
       title: "Does Xero Do Stock Control? Limits and Options (UK)",
       description:
-        "Yes, at a basic level: up to 4,000 items and no till, and stock per location isn't mentioned. When Xero plus spreadsheets stops working, and what to use.",
+        "Yes, at a basic level: up to 4,000 items, no built-in till, and stock per location isn't mentioned. When Xero plus spreadsheets stops working, and what to use.",
     },
     h1: "OpesFlux vs Xero and spreadsheets for stock control",
     summary:
-      "Does Xero do stock control? Yes, at a basic level. Xero's own site says it manages up to 4,000 items and lets you add them to invoices and purchase orders. It doesn't mention stock per shop or warehouse, and it has no till. Xero is excellent accounting software, so many shops and wholesalers keep it and run tills, stock per location and staff rotas in separate tools and spreadsheets. OpesFlux replaces that stack with one system. Keep Xero if your stock is simple and accounting is what you need most. Move to OpesFlux when the spreadsheets are doing the real work.",
+      "Does Xero do stock control? Yes, at a basic level. Xero's own site says it manages up to 4,000 items and lets you add them to invoices and purchase orders. It doesn't mention stock per shop or warehouse, and it has no built-in till. Xero is excellent accounting software, so many shops and wholesalers keep it and run tills, stock per location and staff rotas in separate tools and spreadsheets. OpesFlux replaces that stack with one system. Keep Xero if your stock is simple and accounting is what you need most. Move to OpesFlux when the spreadsheets are doing the real work.",
     rows: [
       // xero.com/uk/pricing-plans (24/10/2026): Ignite £18, Grow £39, Comprehensive £55, Ultimate £70 per month excl. VAT (after intro offer)
       { label: "Price", opesflux: "£19, £49 or £99 a month", them: "Xero £18 to £70 a month excl. VAT, plus your till and other tools" },
