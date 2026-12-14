@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto px-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-(--color-cyan-ink) mb-3">Legal</p>
         <h1 className="text-4xl font-semibold text-(--color-deep-blue) leading-tight tracking-tight mb-2">Privacy Policy</h1>
-        <p className="text-sm text-(--color-muted) mb-10">Last updated: 30 April 2026</p>
+        <p className="text-sm text-(--color-muted) mb-10">Last updated: 14 December 2026</p>
 
         {/* Table of contents */}
         <div className="bg-(--color-cream) rounded-2xl border border-(--color-border) p-6 mb-12">
