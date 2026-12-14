@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Script from "next/script";
 import { Button } from "@/components/ui/button";
+import { CLARITY_ID, PLAUSIBLE_DOMAIN } from "@/config/analytics";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -30,14 +31,19 @@ export function CookieBanner() {
 
   return (
     <>
-      {/* Load Plausible only after explicit consent */}
-      {analyticsEnabled && process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+      {/* Analytics load only after explicit consent */}
+      {analyticsEnabled && PLAUSIBLE_DOMAIN && (
         <Script
           defer
-          data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
+          data-domain={PLAUSIBLE_DOMAIN}
           src="https://plausible.io/js/script.js"
           strategy="afterInteractive"
         />
+      )}
+      {analyticsEnabled && CLARITY_ID && (
+        <Script id="ms-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});window.clarity("consent");`}
+        </Script>
       )}
 
       {visible && (
