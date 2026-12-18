@@ -11,6 +11,7 @@ export type Tool = {
   sections: ToolSection[];
   faqs: ToolFaq[];
   opesflux: string;
+  related?: { label: string; href: string }[];
   updated: string;
 };
 
@@ -20,9 +21,9 @@ export const TOOLS: Tool[] = [
     name: "VAT calculator",
     summary: "Add VAT to a price or take it off, at 20%, 5%, 0% or a rate you enter.",
     seo: {
-      title: "UK VAT Calculator: Add, Remove or Reverse VAT",
+      title: "Free VAT Calculator UK: Add or Remove VAT at 20%",
       description:
-        "Free UK VAT calculator. Add VAT, remove it, or work it out backwards from a VAT-inclusive price at 20%, 5% or any rate, with the formula shown.",
+        "Add or remove VAT at 20%, 5% or any rate. Work back from a VAT-inclusive price, see the formula, and copy spreadsheet formulas for a list of prices.",
     },
     h1: "UK VAT calculator",
     intro:
@@ -54,6 +55,21 @@ export const TOOLS: Tool[] = [
         body: [
           "On the standard scheme, the VAT you pay is the VAT you charged on sales minus the VAT you paid on business purchases. If you charged £2,000 and paid £1,200, you owe £800 for the period.",
           "Special schemes such as the Flat Rate Scheme work differently, so check GOV.UK or your accountant if you use one.",
+        ],
+      },
+      {
+        heading: "Adding or removing VAT on a list of prices",
+        body: [
+          "For a long list of prices, a spreadsheet is quicker than a calculator. Put the prices in column A, starting in cell A2, then type a formula in B2 and copy it down the column.",
+          "At 20%: add VAT with =A2*1.2, remove VAT with =A2/1.2, and find the VAT inside a VAT-inclusive price with =A2-A2/1.2 (or =A2/6). At 5%, use 1.05 in place of 1.2, and =A2/21 for the VAT inside the price.",
+          "Wrap the formula in =ROUND(…,2) to round each answer to the penny, for example =ROUND(A2*1.2,2).",
+        ],
+      },
+      {
+        heading: "Pricing with VAT: from cost price to shelf price",
+        body: [
+          "Set the price you need before VAT first, then add VAT on top. If an item costs you £6 and you want a 40% margin, the price before VAT is £6 ÷ 0.6 = £10, and the shelf price at 20% VAT is £12.",
+          "Working the other way, if you want a shelf price of £12, the net price is £10, so the margin on a £6 cost is 40%. Work margins out on prices excluding VAT, because the VAT you collect isn't yours to keep. The profit margin calculator does this for you.",
         ],
       },
       {
@@ -89,12 +105,25 @@ export const TOOLS: Tool[] = [
         a: "It is the share of a VAT-inclusive price that is VAT: 1/6 at the 20% rate and 1/21 at the 5% rate. Multiply the gross price by the fraction to get the VAT directly.",
       },
       {
+        q: "What is 20% VAT on £100?",
+        a: "£20. A £100 net price comes to £120 including VAT. If £100 already includes VAT, the net price is £83.33 and the VAT is £16.67.",
+      },
+      {
+        q: "Can I work out VAT on several prices at once?",
+        a: "Yes. Put the prices in a spreadsheet column and use =A2*1.2 to add 20% VAT or =A2/1.2 to remove it, then copy the formula down. The section above has the formulas for 5% too.",
+      },
+      {
         q: "What is the difference between zero-rated and exempt?",
         a: "Both charge no VAT to the customer. Zero-rated sales are still taxable sales at 0%, while exempt sales are outside the VAT system, which can affect how much VAT a business can reclaim.",
       },
     ],
     opesflux: "OpesFlux works out VAT on every sale and invoice, and prepares your VAT return figures for your accountant.",
-    updated: "2026-11-26",
+    related: [
+      { label: "How many UK businesses are VAT registered", href: "/blog/uk-small-business-statistics" },
+      { label: "Cash and carry EPOS with VAT per product", href: "/industries/cash-and-carry" },
+      { label: "What accounting software does for VAT", href: "/blog/what-is-accounting-software-complete-guide-for-uk-businesses" },
+    ],
+    updated: "2026-12-18",
   },
   {
     slug: "profit-margin-calculator",
@@ -145,6 +174,10 @@ export const TOOLS: Tool[] = [
       },
     ],
     opesflux: "OpesFlux keeps your products, purchases and sales in one system, so costs and selling prices sit side by side.",
+    related: [
+      { label: "Cash and carry EPOS and stock", href: "/industries/cash-and-carry" },
+      { label: "Stock control software for wholesalers", href: "/industries/wholesale" },
+    ],
     updated: "2026-11-08",
   },
   {
@@ -225,6 +258,10 @@ export const TOOLS: Tool[] = [
       },
     ],
     opesflux: "OpesFlux tracks stock per location and sends low-stock alerts, so you can see which lines need reordering.",
+    related: [
+      { label: "Stock control software for wholesalers", href: "/industries/wholesale" },
+      { label: "ERP and stock software for small UK businesses compared", href: "/blog/best-erp-software" },
+    ],
     updated: "2026-12-14",
   },
   {

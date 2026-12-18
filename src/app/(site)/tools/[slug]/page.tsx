@@ -98,6 +98,19 @@ export default async function ToolPage({ params }: Props) {
               </p>
             </section>
 
+            {t.related && t.related.length > 0 && (
+              <section className="mb-12">
+                <h2 className="text-lg font-semibold text-(--color-deep-blue) mb-3">Related guides</h2>
+                <ul className="space-y-2">
+                  {t.related.map((r) => (
+                    <li key={r.href}>
+                      <Link href={r.href} className="underline text-(--color-cyan-ink)">{r.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section>
               <h2 className="text-lg font-semibold text-(--color-deep-blue) mb-3">More free tools</h2>
               <ul className="space-y-2">
