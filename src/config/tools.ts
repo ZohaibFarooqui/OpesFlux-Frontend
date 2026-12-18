@@ -152,9 +152,9 @@ export const TOOLS: Tool[] = [
     name: "Reorder point calculator",
     summary: "Work out the stock level at which to reorder, including a safety stock buffer.",
     seo: {
-      title: "Reorder Point Calculator: Formula and Safety Stock",
+      title: "Reorder Point Calculator: Formula & Safety Stock",
       description:
-        "Free reorder point calculator with the formula explained. Enter daily sales and lead time to see when to reorder and how much safety stock to hold.",
+        "Free reorder point calculator. Enter daily sales and supplier lead time to see when to reorder and how much safety stock to hold, with the formula shown.",
     },
     h1: "Reorder point and safety stock calculator",
     intro:
@@ -219,9 +219,13 @@ export const TOOLS: Tool[] = [
         q: "How often should I recalculate it?",
         a: "Whenever sales or a supplier's delivery times change noticeably, and before seasonal peaks. A figure based on a quiet month will be too low for a busy one.",
       },
+      {
+        q: "How do I use a reorder point in stock software?",
+        a: "Enter the figure from this calculator as the minimum or low-stock level for that product, then review it when sales or lead times change. Each product needs its own figure, because sales and suppliers differ.",
+      },
     ],
     opesflux: "OpesFlux tracks stock per location and sends low-stock alerts, so you can see which lines need reordering.",
-    updated: "2026-12-02",
+    updated: "2026-12-14",
   },
   {
     slug: "invoice-generator",
