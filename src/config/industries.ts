@@ -264,9 +264,9 @@ export const INDUSTRIES_LIST: Industry[] = [
     icon: "Warehouse",
     group: "wholesale",
     seo: {
-      title: "Cash and Carry Software: EPOS and Stock (UK)",
+      title: "Cash and Carry EPOS Software with Stock Control",
       description:
-        "Cash and carry software with EPOS, stock control, purchase orders, trade accounts and invoicing in one system. Tills keep selling offline. From £19/month.",
+        "Cash and carry EPOS software for UK trade counters: tills that sell offline, live stock, supplier orders and trade accounts in one system. From £19/month.",
     },
     hero: {
       eyebrow: "For cash and carry businesses",
@@ -306,6 +306,9 @@ export const INDUSTRIES_LIST: Industry[] = [
       "Purchase orders and goods received notes",
       "Trade customer accounts, invoices and credit control",
       "Sales and stock reports per site",
+      "Products with variants, barcodes and per-product VAT rates",
+      "Stock transfers between sites (Growth and Enterprise)",
+      "Customer portal for invoices and statements (Enterprise)",
     ],
     notFor:
       "OpesFlux doesn't run loyalty schemes or gift cards at the till, and it doesn't track batches. If those are essential, it isn't the right fit yet.",
@@ -323,14 +326,41 @@ export const INDUSTRIES_LIST: Industry[] = [
         q: "Can trade customers buy on account?",
         a: "You can attach a customer to a sale and invoice them, with credit limits and payment terms on their account.",
       },
+      {
+        q: "What is cash and carry software?",
+        a: "It is EPOS and back-office software for a business that sells to trade customers from a warehouse counter. The tills, the stock, the supplier orders and the trade customer accounts all work from the same figures, so a sale at the counter updates stock and the customer's account at once.",
+      },
+      {
+        q: "How much does cash and carry EPOS cost?",
+        a: "OpesFlux is £19 a month on Starter (one site, up to 3 users), £49 on Growth (up to 5 sites and 15 users, with purchase orders, suppliers and returns) and £99 on Enterprise (unlimited sites and users, with full accounts). Prices are in GBP. There is no special till hardware to buy, because it runs in a web browser.",
+      },
+      {
+        q: "Can I sell items at different VAT rates in one basket?",
+        a: "Yes. Each product carries its own VAT rate, so a basket with standard-rated, reduced-rate and zero-rated goods works out the VAT line by line. Our free VAT calculator shows the same sums if you want to check a price by hand.",
+      },
+      {
+        q: "Can I run more than one branch?",
+        a: "Yes, on Growth (up to 5 locations) or Enterprise (unlimited). Stock is held per site and can be transferred between them, and sales and stock reports run per site.",
+      },
+      {
+        q: "Does it submit my VAT return?",
+        a: "No. OpesFlux doesn't file VAT returns with HMRC. On Enterprise it prepares your VAT return figures from your sales and purchases, and you or your accountant submit them through MTD-compatible software.",
+      },
+      {
+        q: "Can I try it first?",
+        a: "Yes. After a demo you get 7 days of free access, and no credit card is needed to start.",
+      },
     ],
     related: [
       { label: "Food wholesale", href: "/industries/food-wholesale" },
       { label: "Off-licences", href: "/industries/off-licences" },
       { label: "Wholesale & distribution", href: "/industries/wholesale" },
       { label: "OpesFlux vs Sage 50", href: "/compare/sage-50" },
+      { label: "Free profit margin calculator", href: "/tools/profit-margin-calculator" },
+      { label: "Free VAT calculator", href: "/tools/vat-calculator" },
+      { label: "UK small business statistics", href: "/blog/uk-small-business-statistics" },
     ],
-    updated: "2026-10-24",
+    updated: "2026-12-18",
   },
   {
     slug: "cosmetics-household-wholesale",
