@@ -8,6 +8,14 @@ import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { INDUSTRIES, INDUSTRIES_LIST } from "@/config/industries";
 import { pageMetadata } from "@/lib/seo";
+import { ScreenGallery, SCREENS } from "@/components/visual/ProductScreens";
+
+// Wholesale and production trades see orders, stock and invoices; shops and cafes see the till.
+const SCREENS_BY_GROUP = {
+  wholesale: [SCREENS.order, SCREENS.stock],
+  production: [SCREENS.order, SCREENS.stock],
+  retail: [SCREENS.till, SCREENS.stock],
+} as const;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -72,6 +80,17 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {/* Real screens from the app */}
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold text-(--color-deep-blue) tracking-tight mb-8">See it in OpesFlux</h2>
+          <ScreenGallery
+            screens={[...SCREENS_BY_GROUP[industry.group]]}
+            caption="Screens from the OpesFlux app, shown with demo data. Book a demo to see it with your own products."
+          />
+        </div>
+      </section>
 
       {/* Problems and how OpesFlux handles them */}
       <section className="py-16 bg-(--color-cream)">

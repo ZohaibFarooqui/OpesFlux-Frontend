@@ -124,7 +124,7 @@ const features = [
       "VAT return figures and VAT reports",
       "Fixed assets, multi-currency and multi-company reporting",
     ],
-    visual: <ScreenshotVisual src="/features/Invoices.png" alt="OpesFlux invoices list" />,
+    visual: <ScreenshotVisual src="/features/Invoices-clean.png" alt="OpesFlux invoices list" />,
   },
   {
     id: "payroll",
