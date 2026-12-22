@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "OpesFlux",
     locale: "en_GB",
     type: "website",
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "OpesFlux" }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "OpesFlux: till, stock and accounts in one system for UK wholesalers and multi-site shops" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },

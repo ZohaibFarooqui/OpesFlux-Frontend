@@ -302,6 +302,7 @@ export function Header() {
               className="lg:hidden p-2 rounded-lg text-(--color-deep-blue) hover:bg-(--color-mist)"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
               <Menu className="h-6 w-6" />
             </button>

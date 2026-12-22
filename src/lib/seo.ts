@@ -34,7 +34,7 @@ export function pageMetadata({
       description,
       url,
       siteName: "OpesFlux",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: "OpesFlux" }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: "OpesFlux: till, stock and accounts in one system for UK wholesalers and multi-site shops" }],
       locale: "en_GB",
       type,
     },

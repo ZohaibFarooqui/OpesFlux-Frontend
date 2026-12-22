@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlowLines } from "@/components/visual/FlowLines";
-import { HeroScreens } from "@/components/visual/ProductScreens";
+import { DashboardMockup } from "@/components/visual/DashboardMockup";
 
 // Server component on purpose: the headline and intro are the Largest Contentful
 // Paint, so they must be visible in the server HTML, not faded in by JavaScript.
@@ -57,13 +57,13 @@ export function Hero() {
                 <Link href="/contact">Book a free demo</Link>
               </Button>
               <Button size="lg" variant="ghost" asChild>
-                <Link href="/pricing">See pricing</Link>
+                <Link href="#tour">Watch the product tour</Link>
               </Button>
             </div>
           </div>
 
-          <div className="lg:col-span-2 w-full">
-            <HeroScreens priority />
+          <div className="lg:col-span-2 w-full" aria-hidden="true">
+            <DashboardMockup />
           </div>
         </div>
       </div>

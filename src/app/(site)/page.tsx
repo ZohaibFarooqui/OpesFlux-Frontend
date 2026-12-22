@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
+import { ProductShowcase } from "@/components/sections/ProductShowcase";
+import { StatsSection } from "@/components/sections/StatsSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
 import { SolutionSection } from "@/components/sections/SolutionSection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
@@ -37,6 +39,8 @@ export default function HomePage() {
       <SoftwareAppJsonLd />
       <FaqJsonLd faqs={HOME_FAQS} />
       <Hero />
+      <ProductShowcase />
+      <StatsSection />
       <TrustBar />
       <ProblemSection />
       <SolutionSection />
