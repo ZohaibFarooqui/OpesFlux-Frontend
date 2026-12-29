@@ -16,6 +16,7 @@ export type Industry = {
   hero: { eyebrow: string; h1: string; intro: string };
   problemsTitle: string;
   problems: IndustryProblem[];
+  walkthrough?: { title: string; intro: string; steps: { title: string; text: string }[] };
   features: string[];
   notFor: string;
   plan: string; // which plan usually fits, and why
@@ -32,17 +33,17 @@ export const INDUSTRIES_LIST: Industry[] = [
     icon: "Truck",
     group: "wholesale",
     seo: {
-      title: "Stock Control Software for UK Wholesalers",
+      title: "Wholesale Software UK: Stock, Orders and Invoicing",
       description:
-        "Stock control, purchase orders, sales orders, invoicing and credit control in one system for UK wholesalers and distributors. From £49 a month.",
+        "Wholesale order management and stock control software for UK wholesalers and distributors: purchasing, orders, invoices and credit control. £49 a month.",
     },
     hero: {
       eyebrow: "For wholesalers and distributors",
-      h1: "Stock control and order software for UK wholesalers",
+      h1: "Wholesale software for stock, orders and invoicing",
       intro:
-        "OpesFlux is cloud software for wholesalers and distributors that keeps stock, purchase orders, sales orders, invoices and customer accounts in one system. Every delivery in and every order out updates the same stock figure, so what the screen says is what is on the shelf.",
+        "OpesFlux is cloud software for wholesalers and distributors that keeps stock, purchase orders, sales orders, invoices and customer accounts in one system. Every delivery in and every order out updates the same stock figure, so sales, purchasing and accounts work from one number.",
     },
-    problemsTitle: "The problems wholesalers bring to us",
+    problemsTitle: "Common wholesale problems, and how OpesFlux handles them",
     problems: [
       {
         problem: "Stock on the system never matches the warehouse",
@@ -52,12 +53,12 @@ export const INDUSTRIES_LIST: Industry[] = [
       {
         problem: "Orders and invoices are typed twice",
         answer:
-          "Turn a quote into a sales order and the sales order into an invoice without re-keying. Delivery notes come from the same order, and the invoice posts to the accounts on its own.",
+          "Turn a quote into a sales order and the sales order into an invoice without re-keying. Delivery notes come from the same order, and on Enterprise the invoice posts to the accounts on its own.",
       },
       {
         problem: "Customers pay late and nobody chases",
         answer:
-          "Set a credit limit and payment terms per customer, see who owes what in aged receivables, and let OpesFlux send overdue reminder emails every morning. Customers can log in to a portal to see their invoices and statement.",
+          "Set a credit limit and payment terms per customer, see who owes what in aged receivables, and let OpesFlux send overdue reminder emails every morning. On Enterprise, customers can log in to a portal to see their invoices and statement.",
       },
       {
         problem: "Buying is done on WhatsApp and in spreadsheets",
@@ -73,7 +74,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       "Delivery notes and shipping labels",
       "Customer credit limits, payment terms and aged receivables",
       "Daily overdue invoice reminder emails",
-      "Customer portal for invoices and statements",
+      "Customer portal for invoices and statements (Enterprise)",
       "Card payments through Stripe",
       "VAT return figures and double-entry accounts (Enterprise)",
       "CSV import of products, customers and suppliers",
@@ -81,7 +82,30 @@ export const INDUSTRIES_LIST: Industry[] = [
     notFor:
       "OpesFlux doesn't track batch or serial numbers, bin locations or best-before dates, and it has no van-sales app. If you need any of those today, it isn't the right fit yet.",
     plan: "Most wholesalers start on Growth (£49/month): it adds purchase orders, suppliers, several locations and returns. Choose Enterprise (£99/month) if you want the full double-entry accounts and bank feeds in the same system.",
+    walkthrough: {
+      title: "One wholesale order, from quote to payment",
+      intro: "This is how a single trade order moves through OpesFlux without being typed twice.",
+      steps: [
+        { title: "Quote", text: "Raise a quote for the customer. Their payment terms and credit limit are already on their account." },
+        { title: "Sales order", text: "Turn the quote into a sales order. Prices, VAT rates and the delivery address are copied onto it, so later changes to a product don't alter the order." },
+        { title: "Delivery", text: "Print the delivery note from the same order. If you need more stock first, raise a purchase order and book the delivery in with a goods received note." },
+        { title: "Invoice", text: "Turn the order into a VAT invoice and send it as a PDF." },
+        { title: "Payment", text: "Record the payment against the invoice. If it goes overdue, OpesFlux sends the reminder email and the balance shows in aged receivables." },
+      ],
+    },
     faqs: [
+      {
+        q: "What is wholesale software?",
+        a: "Software that runs a wholesaler's stock, purchase orders, sales orders and invoices from one set of figures, so a delivery in or an order out updates stock once and nobody re-types it.",
+      },
+      {
+        q: "How much does wholesale software cost?",
+        a: "OpesFlux is £49 a month on Growth, which most wholesalers need for purchase orders, suppliers and returns (up to 5 locations and 15 users), or £99 on Enterprise with full accounts, the customer portal and unlimited users.",
+      },
+      {
+        q: "Does it do wholesale order management?",
+        a: "Yes. Quotes become sales orders, and sales orders become delivery notes and invoices without re-keying. Returns and credit notes link back to the original order. It doesn't have customer price lists or a B2B web store.",
+      },
       {
         q: "Can OpesFlux replace Sage or Xero for a wholesaler?",
         a: "On the Enterprise plan OpesFlux includes double-entry accounts, bank reconciliation, open banking feeds and VAT return figures, so many wholesalers can run stock and accounts in one place. VAT returns are submitted through your accountant or MTD bridging software.",
@@ -92,7 +116,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       },
       {
         q: "Do my customers get a login?",
-        a: "Yes. The customer portal lets trade customers see their invoices and account statement.",
+        a: "Yes, on the Enterprise plan. The customer portal lets trade customers see their invoices and account statement.",
       },
       {
         q: "How do I move my product list across?",
@@ -105,7 +129,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       { label: "Cash and carry", href: "/industries/cash-and-carry" },
       { label: "OpesFlux vs Unleashed", href: "/compare/unleashed" },
     ],
-    updated: "2026-10-24",
+    updated: "2026-12-29",
   },
   {
     slug: "food-wholesale",
@@ -155,7 +179,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       "Recurring invoices for standing orders",
       "Credit limits, payment terms and overdue reminders",
       "Returns and credit notes for damaged or short deliveries",
-      "Customer portal with invoices and statements",
+      "Customer portal with invoices and statements (Enterprise)",
     ],
     notFor:
       "OpesFlux doesn't track batches, lot numbers or best-before dates. If you need full lot traceability for food safety audits, you'll need a system that does that.",
@@ -180,7 +204,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       { label: "Drinks wholesale", href: "/industries/drinks-wholesale" },
       { label: "OpesFlux vs Xero and spreadsheets", href: "/compare/xero-and-spreadsheets" },
     ],
-    updated: "2026-10-24",
+    updated: "2026-12-29",
   },
   {
     slug: "drinks-wholesale",
@@ -266,15 +290,15 @@ export const INDUSTRIES_LIST: Industry[] = [
     seo: {
       title: "Cash and Carry EPOS Software with Stock Control",
       description:
-        "Cash and carry EPOS software for UK trade counters: tills that sell offline, live stock, supplier orders and trade accounts in one system. From £19/month.",
+        "Cash and carry EPOS software for UK trade counters: tills that sell offline, live stock and trade accounts from £19 a month. Supplier orders from £49.",
     },
     hero: {
       eyebrow: "For cash and carry businesses",
       h1: "Cash and carry software: EPOS with stock control built in",
       intro:
-        "A cash and carry is a shop and a wholesaler at the same time. OpesFlux gives you tills at the counter and a full back office behind them: stock, supplier orders, trade customer accounts and invoices, all working from the same numbers.",
+        "Cash and carry software combines trade counter tills with stock, supplier orders and customer accounts. OpesFlux does this in a web browser, and its tills keep selling when the internet drops. It costs £19 a month for one site, or £49 with purchase orders and up to five sites.",
     },
-    problemsTitle: "What cash and carry owners tell us",
+    problemsTitle: "Common cash and carry problems, and how OpesFlux handles them",
     problems: [
       {
         problem: "The till and the stock system disagree",
@@ -313,7 +337,26 @@ export const INDUSTRIES_LIST: Industry[] = [
     notFor:
       "OpesFlux doesn't run loyalty schemes or gift cards at the till, and it doesn't track batches. If those are essential, it isn't the right fit yet.",
     plan: "One site can start on Starter (£19/month). Most cash and carries choose Growth (£49/month) for purchase orders, suppliers and returns.",
+    walkthrough: {
+      title: "A trade counter sale, step by step",
+      intro: "What happens when a shopkeeper comes to the counter with a trolley.",
+      steps: [
+        { title: "Scan", text: "Scan each item with a barcode scanner, or find it on screen. The till shows how much is in stock." },
+        { title: "Attach the customer", text: "Add the trade customer to the sale so it appears on their account history." },
+        { title: "Check the VAT", text: "Each line uses the product's own VAT rate, so crisps, tea and cleaning products can go through in one basket." },
+        { title: "Take payment", text: "Record cash, card or bank transfer. Card payments are taken on your own card machine: OpesFlux doesn't connect to card terminals." },
+        { title: "Stock updates", text: "The sale comes off stock at that site straight away, and low lines are flagged for reordering. If the internet is down, the sale is saved and syncs later." },
+      ],
+    },
     faqs: [
+      {
+        q: "Can it run a trade counter as well as a cash and carry?"
+        ,a: "Yes. A trade counter needs the same things: a till, live stock, customer accounts with credit limits, and VAT invoices. The same POS system runs in a browser at each counter.",
+      },
+      {
+        q: "Does it have different prices for trade customers?",
+        a: "No. There are no customer price lists. You can give a discount at the till. If every customer has their own price list, OpesFlux isn't the right fit yet.",
+      },
       {
         q: "Will the tills work if the broadband fails?",
         a: "Yes. Sales are stored on the device and sync automatically when the connection is back.",
@@ -360,7 +403,7 @@ export const INDUSTRIES_LIST: Industry[] = [
       { label: "Free VAT calculator", href: "/tools/vat-calculator" },
       { label: "UK small business statistics", href: "/blog/uk-small-business-statistics" },
     ],
-    updated: "2026-12-18",
+    updated: "2026-12-29",
   },
   {
     slug: "cosmetics-household-wholesale",

@@ -33,7 +33,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: "sage-50",
     name: "Sage 50",
-    checked: "2026-10-24",
+    checked: "2026-12-29",
     sources: ["https://www.sage.com/en-gb/products/sage-50-accounts/"],
     seo: {
       title: "Sage 50 Alternative for Wholesale and Retail (UK)",
@@ -61,13 +61,13 @@ export const COMPARISONS: Comparison[] = [
       { label: "Individual pricing per customer", opesflux: "Not available", them: "Professional plan" },
       // sage.com page (24/10/2026): "Manage multiple companies, departments and budgets"
       { label: "Several companies", opesflux: "Enterprise plan", them: "Included" },
-      // sage.com page (24/10/2026): Standard "Starts from £115.00 +VAT/mo"; Professional "Starts from £234.00 +VAT/mo"
-      { label: "Price", opesflux: "£19, £49 or £99 a month", them: "From £115 + VAT a month (Standard), from £234 + VAT (Professional)" },
+      // sage.com page (29/12/2026): Standard "Starts from £129.00 +VAT/mo"; Professional "Starts from £262.00 +VAT/mo"
+      { label: "Price", opesflux: "£19, £49 or £99 a month", them: "From £129 + VAT a month (Standard), from £262 + VAT (Professional)" },
     ],
     themBetter: [
       "You need to submit VAT returns to HMRC directly from your accounting software.",
       "Your accountant works in Sage and wants you to stay there.",
-      "You need individual price lists per customer, project costing or CIS, which Sage 50 Professional lists and OpesFlux doesn't do.",
+      "You need individual price lists per customer, project costing or CIS, which Sage 50 offers and OpesFlux doesn't.",
     ],
     usBetter: [
       "You run tills: OpesFlux includes a point of sale that keeps selling offline and updates stock instantly.",
@@ -77,7 +77,7 @@ export const COMPARISONS: Comparison[] = [
     ],
     pricing: {
       opesflux: "Starter £19, Growth £49, Enterprise £99 a month, published on our pricing page. Payroll is included from Growth.",
-      them: "Sage 50 Accounts Standard from £115 + VAT a month and Professional from £234 + VAT a month (sage.com, checked 24/10/2026). Sage 50 Payroll is a separate product.",
+      them: "Sage 50 Accounts Standard from £129 + VAT a month and Professional from £262 + VAT a month (sage.com, checked 29/12/2026). Sage 50 Payroll is a separate product.",
     },
     switching:
       "Export your products, customers and suppliers from Sage 50 as CSV and import them into OpesFlux. Many businesses switch at the start of a VAT quarter or financial year so the books start clean. Keep Sage 50 read-only for history, and your accountant can be given a read-only OpesFlux login.",

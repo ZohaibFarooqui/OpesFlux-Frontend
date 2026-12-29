@@ -23,7 +23,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Free VAT Calculator UK: Add or Remove VAT at 20%",
       description:
-        "Add or remove VAT at 20%, 5% or any rate. Work back from a VAT-inclusive price, see the formula, and copy spreadsheet formulas for a list of prices.",
+        "Add or remove VAT at 20%, 5% or any rate. Work back from a VAT-inclusive price, see the formula, or paste a list of prices to do them all at once.",
     },
     h1: "UK VAT calculator",
     intro:
@@ -60,7 +60,8 @@ export const TOOLS: Tool[] = [
       {
         heading: "Adding or removing VAT on a list of prices",
         body: [
-          "For a long list of prices, a spreadsheet is quicker than a calculator. Put the prices in column A, starting in cell A2, then type a formula in B2 and copy it down the column.",
+          "Choose \"A list of prices\" in the calculator above and paste a column of prices, one per line. You get the net, VAT and gross for each line, the totals, and a CSV file to download.",
+          "To do the same in your own spreadsheet, put the prices in column A, starting in cell A2, then type a formula in B2 and copy it down the column.",
           "At 20%: add VAT with =A2*1.2, remove VAT with =A2/1.2, and find the VAT inside a VAT-inclusive price with =A2-A2/1.2 (or =A2/6). At 5%, use 1.05 in place of 1.2, and =A2/21 for the VAT inside the price.",
           "Wrap the formula in =ROUND(…,2) to round each answer to the penny, for example =ROUND(A2*1.2,2).",
         ],
@@ -82,7 +83,8 @@ export const TOOLS: Tool[] = [
       {
         heading: "UK VAT rates",
         body: [
-          "The UK has a standard rate of 20%, a reduced rate of 5% and a zero rate. Which one applies depends on what you sell, and some goods and services are exempt.",
+          "The UK has a standard rate of 20%, a reduced rate of 5% and a zero rate. Most goods and services are charged at 20%. The 5% rate covers some, such as home energy and children's car seats. The 0% rate covers most food and children's clothes. Some things, such as insurance, are exempt.",
+          "You must register for VAT once your taxable turnover passes £90,000 in any 12 months.",
           "HMRC publishes the current rates and the goods and services each one covers on GOV.UK. Check there, or ask your accountant, if you are unsure about a product.",
         ],
       },
@@ -110,7 +112,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Can I work out VAT on several prices at once?",
-        a: "Yes. Put the prices in a spreadsheet column and use =A2*1.2 to add 20% VAT or =A2/1.2 to remove it, then copy the formula down. The section above has the formulas for 5% too.",
+        a: "Yes. Choose \"A list of prices\" in the calculator, paste one price per line, and it works out the VAT on each one with totals. You can download the results as a CSV file. The prices stay in your browser.",
       },
       {
         q: "What is the difference between zero-rated and exempt?",
@@ -123,7 +125,7 @@ export const TOOLS: Tool[] = [
       { label: "Cash and carry EPOS with VAT per product", href: "/industries/cash-and-carry" },
       { label: "What accounting software does for VAT", href: "/blog/what-is-accounting-software-complete-guide-for-uk-businesses" },
     ],
-    updated: "2026-12-18",
+    updated: "2026-12-29",
   },
   {
     slug: "profit-margin-calculator",

@@ -22,6 +22,34 @@ export function removeVat(gross: number, ratePct: number): VatResult {
   return { net, vat: roundPence(gross - net), gross: roundPence(gross) };
 }
 
+export type VatListRow = VatResult & { input: string };
+export type VatList = { rows: VatListRow[]; total: VatResult; skipped: string[] };
+
+// One price per line, as pasted from a spreadsheet column: "£1,250.00", "12.5" and blank lines are fine.
+// Each line is rounded to the penny, and the totals add up the rounded lines.
+export function vatForList(text: string, ratePct: number, mode: "add" | "remove"): VatList {
+  const rows: VatListRow[] = [];
+  const skipped: string[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const input = line.trim();
+    if (!input) continue;
+    const clean = input.replace(/[£\s]/g, "").replace(/,(?=\d{3}(\D|$))/g, "");
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(clean)) {
+      skipped.push(input);
+      continue;
+    }
+    const value = Number(clean);
+    rows.push({ input, ...(mode === "add" ? addVat(value, ratePct) : removeVat(value, ratePct)) });
+  }
+  const sum = (key: keyof VatResult) => roundPence(rows.reduce((t, r) => t + r[key], 0));
+  return { rows, total: { net: sum("net"), vat: sum("vat"), gross: sum("gross") }, skipped };
+}
+
+export function vatListCsv({ rows, total }: VatList): string {
+  const line = (label: string, r: VatResult) => [label, r.net.toFixed(2), r.vat.toFixed(2), r.gross.toFixed(2)].join(",");
+  return ["Line,Net,VAT,Gross", ...rows.map((r, i) => line(String(i + 1), r)), line("Total", total)].join("\r\n");
+}
+
 export type MarginResult = { profit: number; marginPct: number; markupPct: number };
 
 export function marginFromPrice(cost: number, price: number): MarginResult | null {

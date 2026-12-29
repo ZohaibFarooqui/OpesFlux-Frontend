@@ -8,7 +8,7 @@ import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { INDUSTRIES, INDUSTRIES_LIST } from "@/config/industries";
 import { pageMetadata } from "@/lib/seo";
-import { ScreenGallery, SCREENS } from "@/components/visual/ProductScreens";
+import { ScreenGallery, SCREENS, type Screen } from "@/components/visual/ProductScreens";
 
 // Wholesale and production trades see orders, stock and invoices; shops and cafes see the till.
 const SCREENS_BY_GROUP = {
@@ -16,6 +16,11 @@ const SCREENS_BY_GROUP = {
   production: [SCREENS.order, SCREENS.stock],
   retail: [SCREENS.till, SCREENS.stock],
 } as const;
+
+// A cash and carry sells over a counter, so it shows the till rather than the sales order.
+const SCREENS_BY_SLUG: Record<string, readonly Screen[]> = {
+  "cash-and-carry": [SCREENS.till, SCREENS.stock],
+};
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -86,7 +91,7 @@ export default async function IndustryPage({ params }: Props) {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <h2 className="text-3xl font-semibold text-(--color-deep-blue) tracking-tight mb-8">See it in OpesFlux</h2>
           <ScreenGallery
-            screens={[...SCREENS_BY_GROUP[industry.group]]}
+            screens={[...(SCREENS_BY_SLUG[slug] ?? SCREENS_BY_GROUP[industry.group])]}
             caption="Screens from the OpesFlux app, shown with demo data. Book a demo to see it with your own products."
           />
         </div>
@@ -106,6 +111,26 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {industry.walkthrough && (
+        <section className="py-16 bg-white">
+          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+            <h2 className="text-3xl font-semibold text-(--color-deep-blue) tracking-tight mb-4">{industry.walkthrough.title}</h2>
+            <p className="text-base text-(--color-text) leading-relaxed mb-8 max-w-3xl">{industry.walkthrough.intro}</p>
+            <ol className="space-y-5 max-w-3xl">
+              {industry.walkthrough.steps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span aria-hidden="true" className="text-lg font-semibold text-(--color-cyan-ink) tabular-nums">{i + 1}</span>
+                  <div>
+                    <h3 className="text-base font-semibold text-(--color-deep-blue) mb-1">{step.title}</h3>
+                    <p className="text-sm text-(--color-text) leading-relaxed">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* Features and fit */}
       <section className="py-16 bg-white">

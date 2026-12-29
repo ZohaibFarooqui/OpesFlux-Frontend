@@ -137,7 +137,8 @@ export default async function BlogPostPage({ params }: Props) {
               Running a wholesale business or several shops?
             </p>
             <p className="text-sm text-(--color-text) leading-relaxed mb-4">
-              OpesFlux puts the till, stock, purchase orders, invoices, accounts and payroll in one system, from £19 a month.
+              OpesFlux puts the till, stock, purchase orders, invoices, accounts and payroll in one system. Tills and
+              stock start at £19 a month, purchasing and payroll at £49, and full accounts at £99.
               See how it works for{" "}
               <Link href="/industries/wholesale" className="text-(--color-cyan-ink) underline underline-offset-4">wholesalers</Link>,{" "}
               <Link href="/industries/cash-and-carry" className="text-(--color-cyan-ink) underline underline-offset-4">cash and carry</Link>,{" "}
